@@ -72,6 +72,27 @@ npm test
 npm --prefix frontend run build
 ```
 
+## Dataset
+
+ByteBattle's problem catalog is populated from two sources:
+1. **Curated Seed Problems ([backend/src/seed.js](./backend/src/seed.js)):** 8 foundational Java problems (`two-sum`, `valid-parentheses`, `valid-palindrome`, `binary-search`, `climbing-stairs`, `maximum-subarray`, `merge-two-sorted-lists`, `invert-binary-tree`).
+2. **`newfacade/LeetCodeDataset` ([Hugging Face](https://huggingface.co/datasets/newfacade/LeetCodeDataset)):**
+   - `LeetCodeDataset-train.jsonl` (2,641 records)
+   - `LeetCodeDataset-test.jsonl` (228 records)
+   - Ingested via [scripts/ingest_leetcode.py](./scripts/ingest_leetcode.py) (2,671 compatible single-method problems imported, 198 multi-class/unsupported design problems skipped).
+
+**Total in `data/bytebattle.db`:** **2,679 problems** (`EASY`: 624, `MEDIUM`: 1,404, `HARD`: 651) and **38,336 test cases**.
+
+To download and ingest the dataset on a fresh clone (`data/` is gitignored):
+
+```bash
+mkdir -p data/raw
+curl -sL "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-train.jsonl" -o data/raw/LeetCodeDataset-train.jsonl
+curl -sL "https://huggingface.co/datasets/newfacade/LeetCodeDataset/resolve/main/LeetCodeDataset-test.jsonl" -o data/raw/LeetCodeDataset-test.jsonl
+node -e "import('./backend/src/db.js').then(async ({createDatabase}) => { const {seedDatabase} = await import('./backend/src/seed.js'); const db = createDatabase(); seedDatabase(db); })"
+python3 scripts/ingest_leetcode.py
+```
+
 ## Specifications
 
 Detailed design documents live in [specs/README.md](./specs/README.md).
