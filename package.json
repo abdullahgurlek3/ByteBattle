@@ -1,0 +1,10 @@
+{
+  "name": "bytebattle",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "node backend/src/server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "node --test backend/test/*.test.js"
+  }
+}
