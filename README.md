@@ -2,6 +2,17 @@
 
 **ByteBattle** is a LeetCode-style online coding and algorithmic problem-solving platform focused on **Java 21**. It features an in-browser CodeMirror 6 Java IDE, an isolated OpenJDK judge harness, real-time submission streaming over SSE, a catalog of 2,679 Java problems, and human performance analytics.
 
+## Screenshots
+
+### Java Problem Catalog
+![ByteBattle Java Problem Catalog](./docs/screenshots/problem-catalog.png)
+
+### Java 21 Coding Workspace
+![ByteBattle Java 21 Coding Workspace](./docs/screenshots/java-workspace.jpg)
+
+### Human Performance Analytics
+![ByteBattle Profile Analytics](./docs/screenshots/profile-analytics.png)
+
 ## Features
 
 - **Problem Catalog:** Search and filter by difficulty (`EASY`, `MEDIUM`, `HARD`), topic tags, and solve status, with paginated browsing.
